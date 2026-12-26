@@ -1,0 +1,1087 @@
+/* =========================================
+   Hungerdining - Ingredient Editor
+========================================= */
+
+.hd-ingredients-editor {
+  margin-top: 18px;
+}
+
+.hd-ingredients-editor > .description {
+  margin-bottom: 18px;
+  max-width: 900px;
+}
+
+/* Ingredient group */
+
+.hd-ingredient-group {
+  margin: 0 0 20px;
+  padding: 18px;
+  border: 1px solid #dcdcde;
+  border-radius: 8px;
+  background: #fff;
+}
+
+.hd-ingredient-group-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 16px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid #eee;
+}
+
+.hd-ingredient-group-title {
+  flex: 1 1 260px;
+}
+
+.hd-ingredient-group-title input {
+  width: 100%;
+  max-width: 420px;
+  min-height: 38px;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+/* Ingredient row */
+
+.hd-ingredient-rows {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.hd-ingredient-row {
+  display: grid;
+  grid-template-columns:
+    minmax(150px, 2fr)
+    minmax(90px, 0.8fr)
+    minmax(100px, 0.9fr)
+    minmax(140px, 1.5fr)
+    auto;
+  gap: 8px;
+  align-items: center;
+}
+
+.hd-ingredient-row input {
+  width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+  min-height: 36px;
+}
+
+.hd-ingredient-actions,
+.hd-ingredient-row-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 5px;
+}
+
+.hd-ingredient-row-actions .button,
+.hd-ingredient-actions .button {
+  min-height: 30px;
+}
+
+/* Disabled move buttons */
+
+.hd-ingredient-group button:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+/* Responsive editor */
+
+@media screen and (max-width: 960px) {
+  .hd-ingredient-row {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .hd-ingredient-row-actions {
+    grid-column: 1 / -1;
+  }
+}
+
+@media screen and (max-width: 600px) {
+  .hd-ingredient-group {
+    padding: 12px;
+  }
+
+  .hd-ingredient-group-header {
+    align-items: stretch;
+  }
+
+  .hd-ingredient-group-title {
+    flex-basis: 100%;
+  }
+
+  .hd-ingredient-row {
+    grid-template-columns: 1fr;
+  }
+
+  .hd-ingredient-row-actions {
+    grid-column: auto;
+  }
+}
+
+/* =========================================
+   Hungerdining - Cooking Steps Editor
+========================================= */
+
+.hd-recipe-steps-editor {
+  margin-top: 18px;
+}
+
+.hd-recipe-steps-editor > .description {
+  margin-bottom: 20px;
+  max-width: 900px;
+}
+
+/* Step card */
+
+.hd-recipe-step {
+  margin-bottom: 20px;
+  padding: 18px;
+  border: 1px solid #dcdcde;
+  border-radius: 8px;
+  background: #fff;
+}
+
+/* Step header */
+
+.hd-recipe-step-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 18px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid #eee;
+}
+
+.hd-recipe-step-heading {
+  display: flex;
+  align-items: center;
+  flex: 1 1 320px;
+  gap: 12px;
+}
+
+.hd-recipe-step-number {
+  flex-shrink: 0;
+  font-weight: 600;
+}
+
+.hd-recipe-step-heading input {
+  width: 100%;
+  max-width: 500px;
+  min-height: 38px;
+  font-weight: 600;
+}
+
+/* Step action buttons */
+
+.hd-recipe-step-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 5px;
+}
+
+.hd-recipe-step button:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+/* Step body */
+
+.hd-recipe-step-body {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+.hd-recipe-step-instructions label,
+.hd-recipe-step-image > label,
+.hd-recipe-step-timer > label {
+  display: block;
+  margin-bottom: 8px;
+  font-weight: 600;
+}
+
+.hd-recipe-step-instructions textarea {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  min-height: 110px;
+  resize: vertical;
+}
+
+/* Image and timer options */
+
+.hd-recipe-step-options {
+  display: grid;
+  grid-template-columns: minmax(220px, 1fr) minmax(180px, 1fr);
+  gap: 24px;
+  align-items: start;
+}
+
+.hd-step-image-preview {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 160px;
+  height: 110px;
+  margin-bottom: 10px;
+  overflow: hidden;
+  border: 1px dashed #c3c4c7;
+  border-radius: 6px;
+  background: #f6f7f7;
+  color: #646970;
+}
+
+.hd-step-image-preview img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.hd-step-image-preview img[hidden],
+.hd-step-image-preview [hidden] {
+  display: none;
+}
+
+.hd-step-image-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.hd-recipe-step-timer input {
+  width: 110px;
+  max-width: 100%;
+}
+
+.hd-recipe-step-timer .description {
+  max-width: 350px;
+  margin-top: 8px;
+}
+
+/* Responsive layout */
+
+@media screen and (max-width: 782px) {
+  .hd-recipe-step-options {
+    grid-template-columns: 1fr;
+  }
+
+  .hd-recipe-step-heading {
+    flex-basis: 100%;
+  }
+
+  .hd-recipe-step-actions {
+    width: 100%;
+  }
+}
+
+@media screen and (max-width: 480px) {
+  .hd-recipe-step {
+    padding: 12px;
+  }
+
+  .hd-recipe-step-header {
+    align-items: flex-start;
+  }
+
+  .hd-recipe-step-heading {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}
+
+/* =========================================
+   Hungerdining - Nutrition Editor
+========================================= */
+
+.hd-nutrition-editor {
+  margin-top: 18px;
+}
+
+.hd-nutrition-editor > .description {
+  max-width: 850px;
+  margin-bottom: 18px;
+}
+
+/* Nutrition table */
+
+.hd-nutrition-table {
+  max-width: 900px;
+  border-collapse: collapse;
+}
+
+.hd-nutrition-table th,
+.hd-nutrition-table td {
+  padding: 13px 10px;
+  border-bottom: 1px solid #eee;
+  vertical-align: middle;
+}
+
+.hd-nutrition-table th {
+  width: 210px;
+  font-weight: 600;
+}
+
+.hd-nutrition-input {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.hd-nutrition-input input {
+  width: 130px;
+  max-width: 100%;
+}
+
+.hd-nutrition-unit {
+  min-width: 35px;
+  color: #646970;
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.hd-nutrition-table .description {
+  margin-top: 5px;
+}
+
+/* Nutrition information note */
+
+.hd-nutrition-editor > .description:last-child {
+  margin-top: 15px;
+  padding: 12px;
+  border-left: 3px solid #2271b1;
+  background: #f6f7f7;
+}
+
+/* Responsive layout */
+
+@media screen and (max-width: 782px) {
+  .hd-nutrition-table th {
+    width: 130px;
+  }
+
+  .hd-nutrition-table th,
+  .hd-nutrition-table td {
+    padding: 10px 6px;
+  }
+}
+
+@media screen and (max-width: 480px) {
+  .hd-nutrition-table th {
+    width: auto;
+  }
+
+  .hd-nutrition-input {
+    flex-wrap: wrap;
+  }
+
+  .hd-nutrition-input input {
+    width: 100px;
+  }
+}
+
+/* =========================================
+   HUNGERDINING - STAGE 7 ADMIN DESIGN
+========================================= */
+
+:root {
+  --hd-primary: #175c67;
+  --hd-primary-dark: #104650;
+  --hd-accent: #e69f26;
+  --hd-pink: #f31161;
+  --hd-heading: #34343a;
+  --hd-body: #55545a;
+  --hd-muted: #858187;
+  --hd-border: #e8e8eb;
+  --hd-surface: #ffffff;
+  --hd-background: #f5f7f8;
+}
+
+/* =========================================
+   DASHBOARD WRAPPER
+========================================= */
+
+.hd-dashboard-wrap {
+  margin: 24px 20px 30px 0;
+  color: var(--hd-heading);
+}
+
+.hd-dashboard-wrap,
+.hd-dashboard-wrap * {
+  box-sizing: border-box;
+}
+
+.hd-dashboard-wrap h1,
+.hd-dashboard-wrap h2,
+.hd-dashboard-wrap h3 {
+  color: var(--hd-heading);
+}
+
+.hd-dashboard-wrap p {
+  color: var(--hd-muted);
+}
+
+/* =========================================
+   DASHBOARD HEADER
+========================================= */
+
+.hd-dashboard-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 25px;
+  flex-wrap: wrap;
+  padding: 30px;
+  margin-bottom: 25px;
+  border-radius: 12px;
+  background: var(--hd-surface);
+  border: 1px solid var(--hd-border);
+}
+
+.hd-dashboard-eyebrow {
+  display: inline-block;
+  margin-bottom: 8px;
+  color: var(--hd-primary);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+}
+
+.hd-dashboard-heading h1 {
+  margin: 0 0 8px;
+  font-size: 27px;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.hd-dashboard-heading p {
+  max-width: 650px;
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+.hd-dashboard-actions {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+/* =========================================
+   BUTTONS
+========================================= */
+
+.hd-dashboard-wrap .hd-button-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 40px;
+  padding: 0 17px;
+  border: 1px solid var(--hd-primary);
+  border-radius: 6px;
+  background: var(--hd-primary);
+  color: #ffffff;
+  font-weight: 600;
+}
+
+.hd-dashboard-wrap .hd-button-primary:hover,
+.hd-dashboard-wrap .hd-button-primary:focus {
+  background: var(--hd-primary-dark);
+  border-color: var(--hd-primary-dark);
+  color: #ffffff;
+}
+
+.hd-dashboard-wrap .hd-button-primary .dashicons {
+  font-size: 17px;
+  line-height: 1.4;
+}
+
+.hd-dashboard-wrap .hd-button-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 40px;
+  padding: 0 17px;
+  border: 1px solid var(--hd-border);
+  border-radius: 6px;
+  background: #ffffff;
+  color: var(--hd-heading);
+  font-weight: 600;
+}
+
+.hd-dashboard-wrap .hd-button-secondary:hover {
+  border-color: var(--hd-primary);
+  color: var(--hd-primary);
+}
+
+/* =========================================
+   DASHBOARD SECTIONS
+========================================= */
+
+.hd-dashboard-section {
+  margin-bottom: 27px;
+}
+
+.hd-section-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  margin-bottom: 15px;
+}
+
+.hd-section-heading h2 {
+  margin: 0 0 5px;
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.hd-section-heading p {
+  margin: 0;
+  font-size: 13px;
+}
+
+/* =========================================
+   STATISTICS CARDS
+========================================= */
+
+.hd-stat-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.hd-stat-card {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-width: 0;
+  padding: 21px;
+  border: 1px solid var(--hd-border);
+  border-radius: 10px;
+  background: var(--hd-surface);
+  color: var(--hd-heading);
+  text-decoration: none;
+  transition:
+    border-color 0.2s ease,
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.hd-stat-card:hover {
+  border-color: var(--hd-primary);
+  color: var(--hd-heading);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(20, 50, 55, 0.07);
+}
+
+.hd-stat-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 48px;
+  width: 48px;
+  height: 48px;
+  border-radius: 9px;
+  background: #e6f1f2;
+  color: var(--hd-primary);
+}
+
+.hd-stat-icon .dashicons {
+  width: 23px;
+  height: 23px;
+  font-size: 23px;
+}
+
+.hd-stat-card.draft .hd-stat-icon {
+  background: #fff3df;
+  color: #a96d10;
+}
+
+.hd-stat-card.pending .hd-stat-icon {
+  background: #f0eaf7;
+  color: #79559a;
+}
+
+.hd-stat-card.private .hd-stat-icon {
+  background: #fce8ef;
+  color: #bd3567;
+}
+
+.hd-stat-content {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  min-width: 0;
+}
+
+.hd-stat-label {
+  color: var(--hd-muted);
+  font-size: 12px;
+  line-height: 1.4;
+}
+
+.hd-stat-count {
+  color: var(--hd-heading);
+  font-size: 27px;
+  line-height: 1.2;
+}
+
+.hd-stat-arrow {
+  position: absolute;
+  right: 12px;
+  bottom: 12px;
+  color: #b7bec1;
+}
+
+/* =========================================
+   TAXONOMY CARDS
+========================================= */
+
+.hd-taxonomy-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.hd-taxonomy-card {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  min-width: 0;
+  padding: 20px;
+  border: 1px solid var(--hd-border);
+  border-radius: 9px;
+  background: #ffffff;
+  color: var(--hd-heading);
+  text-decoration: none;
+  transition:
+    border-color 0.2s ease,
+    transform 0.2s ease;
+}
+
+.hd-taxonomy-card:hover {
+  border-color: var(--hd-primary);
+  color: var(--hd-primary);
+  transform: translateY(-2px);
+}
+
+.hd-taxonomy-card > .dashicons:first-child {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 43px;
+  height: 43px;
+  border-radius: 8px;
+  background: #e6f1f2;
+  color: var(--hd-primary);
+  font-size: 22px;
+}
+
+.hd-taxonomy-card > div {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  flex: 1;
+  min-width: 0;
+}
+
+.hd-taxonomy-card strong {
+  font-size: 13px;
+}
+
+.hd-taxonomy-card span:not(.dashicons) {
+  color: var(--hd-muted);
+  font-size: 12px;
+}
+
+/* =========================================
+   RECENT RECIPES
+========================================= */
+
+.hd-recent-recipes-card {
+  overflow: hidden;
+  border: 1px solid var(--hd-border);
+  border-radius: 10px;
+  background: #ffffff;
+}
+
+.hd-recent-table {
+  border: 0;
+  box-shadow: none;
+}
+
+.hd-recent-table th {
+  padding: 14px 16px;
+  background: #f7f9f9;
+  color: var(--hd-heading);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.hd-recent-table td {
+  padding: 13px 16px;
+  vertical-align: middle;
+  color: var(--hd-body);
+}
+
+.hd-recent-table tr:last-child td {
+  border-bottom: 0;
+}
+
+.hd-recent-recipe {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.hd-recent-recipe strong {
+  color: var(--hd-heading);
+}
+
+.hd-recent-thumb {
+  width: 46px;
+  height: 46px;
+  border-radius: 7px;
+  object-fit: cover;
+}
+
+.hd-recent-placeholder {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 46px;
+  width: 46px;
+  height: 46px;
+  border-radius: 7px;
+  background: #e6f1f2;
+  color: var(--hd-primary);
+}
+
+.hd-recent-placeholder .dashicons {
+  font-size: 22px;
+}
+
+.hd-status-badge {
+  display: inline-block;
+  padding: 5px 9px;
+  border-radius: 20px;
+  background: #f0f0f1;
+  color: #50575e;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.hd-status-publish {
+  background: #e7f5ed;
+  color: #18794e;
+}
+
+.hd-status-draft {
+  background: #fff3df;
+  color: #96620e;
+}
+
+.hd-status-pending {
+  background: #f0eaf7;
+  color: #79559a;
+}
+
+.hd-status-private {
+  background: #fce8ef;
+  color: #bd3567;
+}
+
+.hd-recent-table a {
+  color: var(--hd-primary);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.hd-recent-table a:hover {
+  text-decoration: underline;
+}
+
+/* =========================================
+   DASHBOARD SEARCH
+========================================= */
+
+.hd-dashboard-search {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 15px 16px;
+  border-bottom: 1px solid var(--hd-border);
+}
+
+.hd-dashboard-search label {
+  color: var(--hd-heading);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.hd-dashboard-search input {
+  width: 260px;
+  max-width: 100%;
+  min-height: 35px;
+  border: 1px solid var(--hd-border);
+  border-radius: 5px;
+  padding: 5px 10px;
+}
+
+.hd-dashboard-search input:focus {
+  border-color: var(--hd-primary);
+  box-shadow: 0 0 0 1px var(--hd-primary);
+}
+
+/* =========================================
+   EMPTY STATE
+========================================= */
+
+.hd-empty-state {
+  padding: 45px 20px;
+  text-align: center;
+}
+
+.hd-empty-state > .dashicons {
+  width: 45px;
+  height: 45px;
+  color: var(--hd-primary);
+  font-size: 45px;
+}
+
+.hd-empty-state h3 {
+  margin: 14px 0 7px;
+  font-size: 17px;
+}
+
+.hd-empty-state p {
+  margin-bottom: 20px;
+}
+
+/* =========================================
+   QUICK ACTIONS
+========================================= */
+
+.hd-quick-actions {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.hd-quick-actions a {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  padding: 17px;
+  border: 1px solid var(--hd-border);
+  border-radius: 8px;
+  background: #ffffff;
+  color: var(--hd-heading);
+  font-size: 12px;
+  font-weight: 600;
+  text-decoration: none;
+  transition:
+    border-color 0.2s ease,
+    background 0.2s ease;
+}
+
+.hd-quick-actions a:hover {
+  border-color: var(--hd-primary);
+  background: #f5fafa;
+  color: var(--hd-primary);
+}
+
+.hd-quick-actions .dashicons {
+  color: var(--hd-primary);
+}
+
+/* =========================================
+   DASHBOARD FOOTER
+========================================= */
+
+.hd-dashboard-footer {
+  padding: 18px 0;
+  border-top: 1px solid var(--hd-border);
+  color: var(--hd-muted);
+  font-size: 12px;
+  text-align: center;
+}
+
+.hd-text-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  color: var(--hd-primary);
+  font-size: 12px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+/* =========================================
+   RECIPE EDITOR IMPROVEMENTS
+========================================= */
+
+body.post-type-hd_recipe #poststuff {
+  padding-top: 15px;
+}
+
+body.post-type-hd_recipe #post-body-content {
+  margin-bottom: 20px;
+}
+
+body.post-type-hd_recipe .postbox {
+  margin-bottom: 18px;
+  border: 1px solid var(--hd-border);
+  border-radius: 8px;
+  box-shadow: none;
+}
+
+body.post-type-hd_recipe .postbox .postbox-header {
+  min-height: 48px;
+  padding: 0 15px;
+  border-bottom: 1px solid var(--hd-border);
+  background: #ffffff;
+}
+
+body.post-type-hd_recipe .postbox .postbox-header h2 {
+  padding: 13px 0;
+  color: var(--hd-heading);
+  font-size: 14px;
+  font-weight: 700;
+}
+
+body.post-type-hd_recipe .postbox .inside {
+  padding: 16px;
+}
+
+body.post-type-hd_recipe .postbox .handlediv {
+  color: var(--hd-muted);
+}
+
+body.post-type-hd_recipe .postbox .inside p.description {
+  color: var(--hd-muted);
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+body.post-type-hd_recipe .form-table th {
+  color: var(--hd-heading);
+  font-weight: 600;
+}
+
+body.post-type-hd_recipe .form-table input[type="text"],
+body.post-type-hd_recipe .form-table input[type="number"],
+body.post-type-hd_recipe .form-table select,
+body.post-type-hd_recipe .form-table textarea {
+  max-width: 100%;
+  border-color: #d9dee0;
+  border-radius: 5px;
+}
+
+body.post-type-hd_recipe .form-table input:focus,
+body.post-type-hd_recipe .form-table select:focus,
+body.post-type-hd_recipe .form-table textarea:focus {
+  border-color: var(--hd-primary);
+  box-shadow: 0 0 0 1px var(--hd-primary);
+}
+
+body.post-type-hd_recipe .button-primary {
+  background: var(--hd-primary);
+  border-color: var(--hd-primary);
+}
+
+body.post-type-hd_recipe .button-primary:hover,
+body.post-type-hd_recipe .button-primary:focus {
+  background: var(--hd-primary-dark);
+  border-color: var(--hd-primary-dark);
+}
+
+/* =========================================
+   RESPONSIVE DASHBOARD
+========================================= */
+
+@media screen and (max-width: 1200px) {
+  .hd-stat-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .hd-quick-actions {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media screen and (max-width: 782px) {
+  .hd-dashboard-wrap {
+    margin-right: 10px;
+  }
+
+  .hd-dashboard-header {
+    padding: 22px;
+  }
+
+  .hd-dashboard-heading h1 {
+    font-size: 23px;
+  }
+
+  .hd-taxonomy-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .hd-section-heading {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .hd-recent-recipes-card {
+    overflow-x: auto;
+  }
+
+  .hd-recent-table {
+    min-width: 620px;
+  }
+
+  .hd-dashboard-search {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .hd-dashboard-search input {
+    width: 100%;
+  }
+}
+
+@media screen and (max-width: 480px) {
+  .hd-stat-grid,
+  .hd-quick-actions {
+    grid-template-columns: 1fr;
+  }
+
+  .hd-dashboard-header {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .hd-dashboard-actions {
+    width: 100%;
+  }
+
+  .hd-dashboard-actions a {
+    justify-content: center;
+    flex: 1;
+  }
+}
