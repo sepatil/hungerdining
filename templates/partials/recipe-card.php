@@ -1,4 +1,3 @@
-
 <?php
 /**
  * Recipe Card Template Part.

@@ -1,4 +1,3 @@
-
 <?php
 /**
  * Single Recipe Template.
